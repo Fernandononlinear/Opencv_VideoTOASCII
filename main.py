@@ -14,8 +14,8 @@ def crear_lienzo(cap_var):
 
 #logica para no tener cada caracter por cada pixel
 def resize_image(img_ex):
-    new_width = 128
-    new_height = 72
+    new_width = np.shape(img_ex)[1] // 10
+    new_height = np.shape(img_ex)[0] // 10
     resized_image = cv2.resize(img_ex, (new_width, new_height))
 
     return resized_image
@@ -53,7 +53,7 @@ def pintar_lienzo(lienzo, img_ascii):
 
 ##########
 
-path = "/home/fernandoboot/Dev/regalo-fer/video/Purple Tulip Blooming 4K Timelapse.mp4"
+path = "/home/fernandoboot/Dev/regalo-fer/video/🌷 Tulip flower opening - time lapse with rotation.mp4"
 cap = cv2.VideoCapture(path)
 
 if not cap.isOpened():
