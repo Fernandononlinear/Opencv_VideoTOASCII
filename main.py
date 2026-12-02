@@ -53,7 +53,7 @@ def pintar_lienzo(lienzo, img_ascii):
 
 ##########
 
-path = "/home/fernandoboot/Dev/regalo-fer/video/🌷 Tulip flower opening - time lapse with rotation.mp4"
+path = "video/Purple Tulip Blooming 4K Timelapse.mp4"
 cap = cv2.VideoCapture(path)
 
 if not cap.isOpened():

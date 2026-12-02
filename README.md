@@ -10,5 +10,8 @@ asi que utilice herramientas que conozco mas asi que utilice , opencv y numpy pa
 Lo unico es que no se pueden hacer animaciones iguales de buena , todo depende del video.
 
 
+## captura 1
+![captura](Frame_screenshot2_02.12.2026.png)
 
+## captura 2
 ![captura](Frame_screenshot_02.12.2026.png)
