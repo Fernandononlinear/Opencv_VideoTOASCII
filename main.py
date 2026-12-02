@@ -46,7 +46,7 @@ def pintar_lienzo(lienzo, img_ascii):
         y_with=10*y
         for x in range(np.shape(img_ascii)[1]):
             x_with=10*x
-            img=cv2.putText(lienzo,img_ascii[y,x,0],(x_with,y_with),cv2.FONT_HERSHEY_SIMPLEX, 0.3, (int(np.float32(img_ascii[y,x,1])), int(np.float32(img_ascii[y,x,2])), int(np.float32(img_ascii[y,x,3]))), 2)
+            img=cv2.putText(lienzo,img_ascii[y,x,0],(x_with,y_with),cv2.FONT_HERSHEY_SIMPLEX, 0.45, (int(np.float32(img_ascii[y,x,1])), int(np.float32(img_ascii[y,x,2])), int(np.float32(img_ascii[y,x,3]))), 2)
 
     return img
     
@@ -55,46 +55,36 @@ def pintar_lienzo(lienzo, img_ascii):
 
 path = "/home/fernandoboot/Dev/regalo-fer/video/Purple Tulip Blooming 4K Timelapse.mp4"
 cap = cv2.VideoCapture(path)
-lienzo= crear_lienzo(cap)
+
 if not cap.isOpened():
     print("Error: Could not open video file.")
 else:
     print("Video file opened successfully!")
-ret, frame = cap.read()
-frame = resize_image(frame)
-img= img_to_ascii(frame,caracteres)
-frame= pintar_lienzo(lienzo,img)
 
 
 
-cv2.imshow("Frame", frame)
 
-
-
-cv2.waitKey(0)
-cv2.destroyAllWindows()
-
-
-"""
 frame_width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
 frame_height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
  
 # Define the codec and create VideoWriter object
 fourcc = cv2.VideoWriter_fourcc(*"XVID")
-out = cv2.VideoWriter("output.avi", fourcc, 30.0, (frame_width, frame_height))
-"""
+out = cv2.VideoWriter("output.avi", fourcc, 60.0, (frame_width, frame_height))
 
 
-
-"""
+a=0
+lienzo= crear_lienzo(cap)
 while True:
     ret, frame = cap.read()
     if not ret:
         print("End of video or error occurred.")
         break
-        
+    
+    lienzo= crear_lienzo(cap)
+    
     frame=resize_image(frame)
     frame=img_to_ascii(frame,caracteres)
+    frame= pintar_lienzo(lienzo,frame)
 
     out.write(frame)
     cv2.imshow("Frame", frame)
@@ -107,5 +97,5 @@ while True:
 cap.release()
 out.release()
 cv2.destroyAllWindows()
-"""
+
 
