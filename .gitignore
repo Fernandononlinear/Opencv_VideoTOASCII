@@ -4,3 +4,5 @@
 *.png
 *.jpg
 *.mp4
+
+!Frame_*.png
