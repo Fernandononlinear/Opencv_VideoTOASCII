@@ -9,7 +9,7 @@ caracteres = np.array(['@', '#', '%', '*', '+', '=', '-', ':', '.', ' '])
 def crear_lienzo(cap_var):
     frame_width = int(cap_var.get(cv2.CAP_PROP_FRAME_WIDTH))
     frame_height = int(cap_var.get(cv2.CAP_PROP_FRAME_HEIGHT))
-    lienzo= np.zeros((frame_height,frame_width),dtype=np.uint8)
+    lienzo= np.zeros((frame_height,frame_width,3),dtype=np.uint8)
     return lienzo
 
 #logica para no tener cada caracter por cada pixel
@@ -25,14 +25,15 @@ def img_to_ascii(frame,caracteres):
     img=frame
     x,y,z = img.shape  
     intensidad_img = img.mean(axis=2)  # shape (H, W) promedio entre la intensidad de pixel
-    img_ascii=np.empty([x, y],dtype='<U5') #img holder para poner lo caracteres
+    img_ascii=np.empty([x, y, z+1],dtype='<U5') #img holder para poner lo caracteres
     for i in range(x):
         for j in range(y):
             rgb= intensidad_img[i,j]
             rgb_div= rgb / 256
             rgb_mul = rgb_div * 10
             rgb_mod = math.floor(rgb_mul)
-            img_ascii[i, j] = caracteres[rgb_mod]
+            img_ascii[i, j, 0] = caracteres[rgb_mod]
+            img_ascii[i, j, 1:] = img[i, j, 0:]  
             
     return img_ascii
 
@@ -45,7 +46,7 @@ def pintar_lienzo(lienzo, img_ascii):
         y_with=10*y
         for x in range(np.shape(img_ascii)[1]):
             x_with=10*x
-            img=cv2.putText(lienzo,img_ascii[y,x],(x_with,y_with),cv2.FONT_HERSHEY_SIMPLEX, 0.3, (255, 0, 0), 2)
+            img=cv2.putText(lienzo,img_ascii[y,x,0],(x_with,y_with),cv2.FONT_HERSHEY_SIMPLEX, 0.3, (int(np.float32(img_ascii[y,x,1])), int(np.float32(img_ascii[y,x,2])), int(np.float32(img_ascii[y,x,3]))), 2)
 
     return img
     
