@@ -26,14 +26,12 @@ def img_to_ascii(frame,caracteres):
     x,y,z = img.shape  
     intensidad_img = img.mean(axis=2)  # shape (H, W) promedio entre la intensidad de pixel
     img_ascii=np.empty([x, y, z+1],dtype='<U5') #img holder para poner lo caracteres
-    for i in range(x):
-        for j in range(y):
-            rgb= intensidad_img[i,j]
-            rgb_div= rgb / 256
-            rgb_mul = rgb_div * 10
-            rgb_mod = math.floor(rgb_mul)
-            img_ascii[i, j, 0] = caracteres[rgb_mod]
-            img_ascii[i, j, 1:] = img[i, j, 0:]  
+    #hacer las operaciones en el array, vectorizacion de operaciones
+    img_vec= np.floor((intensidad_img/256)*10).astype(int)  # shape (H, W) valores de 0 a 9
+    caracteres_np = np.array(caracteres)
+    img_ascii[:,:,0] = caracteres_np[img_vec]
+    img_ascii[:,:,1:] = img[:,:,:]
+
             
     return img_ascii
 
